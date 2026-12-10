@@ -1,0 +1,17 @@
+[
+  {
+    "question": "Find the customer named Priya Shah.",
+    "expectedTool": "find_customer",
+    "expectedArgs": { "query": "Priya Shah" }
+  },
+  {
+    "question": "Give me a quick summary of contact 12345 before my call.",
+    "expectedTool": "summarize_customer",
+    "expectedArgs": { "contactId": "12345" }
+  },
+  {
+    "question": "Remind me to send the pricing deck to contact 12345 next Friday.",
+    "expectedTool": "create_follow_up_task",
+    "expectedArgs": { "contactId": "12345", "subject": "Send pricing deck" }
+  }
+]
