@@ -11,7 +11,7 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "seed": "tsx scripts/seed-hubspot.ts",
+    "seed": "tsx --env-file=.env.local scripts/seed-hubspot.ts",
     "eval": "tsx evals/tool-choice.ts"
   },
   "dependencies": {
