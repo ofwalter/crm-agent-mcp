@@ -8,7 +8,6 @@
  * Docs:    https://github.com/vercel/mcp-handler#quick-start-nextjs
  */
 import { createMcpHandler } from "mcp-handler";
-import { connection } from "next/server";
 import type { McpServer } from "@modelcontextprotocol/server";
 
 /**
@@ -22,10 +21,4 @@ export function registerTools(_server: McpServer): void {
 const mcpHandler = createMcpHandler(registerTools);
 
 // TODO (Phase 3): protect with withMcpAuth(mcpHandler, verifyToken, { required: true })
-async function handler(request: Request): Promise<Response> {
-  // Opt out of build-time prerendering (Cache Components); MCP requests are always dynamic.
-  await connection();
-  return mcpHandler(request);
-}
-
-export { handler as GET, handler as POST };
+export { mcpHandler as GET, mcpHandler as POST };
